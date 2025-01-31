@@ -18,3 +18,25 @@ C4Context
   Rel(l, terrace, "Sends search requests", "REST/GraphQL")
   Rel(terrace, kafka, "Subscribes to", "Kafka topics")
 ```
+
+```mermaid
+C4Context
+    title "Context Diagram for Terrace System"
+    %%tag System_Boundary c1 System Boundary
+
+    System_Boundary(c1, "Terrace System") {
+        System(Terrace, "Terrace", "Subscribes to Kafka topics, processes data, and serves it to external services.")
+    }
+
+    System_Ext(Kafka, "Kafka", "Message Broker")
+    System_Ext(PM, "PM (Product Management)", "External service for managing product information", "REST/GraphQL")
+    System_Ext(PRM, "PRM (Partner Relationship Management)", "External service for managing partner relationships", "REST/GraphQL")
+    System_Ext(L, "L (Logistics)", "External service for managing logistics", "REST/GraphQL")
+    System_Ext(Other, "Other External Services", "Other services consuming data from Terrace", "REST/GraphQL")
+
+    Rel(Terrace, Kafka, "Subscribes to topics", "Kafka Protocol")
+    Rel(PM, Terrace, "Sends search requests", "REST/GraphQL")
+    Rel(PRM, Terrace, "Sends search requests", "REST/GraphQL")
+    Rel(L, Terrace, "Sends search requests", "REST/GraphQL")
+    Rel(Other, Terrace, "Sends search requests", "REST/GraphQL")
+```
