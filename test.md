@@ -18,6 +18,33 @@ C4Context
 ```
 
 ```mermaid
+C4Container
+  title Container Diagram for "Terrace"
+
+  Person_Ext(PM, "PM Service", "External service sending search requests")
+  Person_Ext(Prm, "Prm Service", "External service sending search requests")
+  Person_Ext(L, "L Service", "External service sending search requests")
+
+  System_Boundary(Terrace, "Terrace") {
+    Container(WebAPI, "Web API", "REST/GraphQL", "Exposes endpoints for search requests")
+    Container(OrleansSilo, "Orleans Silo", "Microsoft Orleans", "Distributed dataset for Kafka topics")
+    Container(KafkaConsumer, "Kafka Consumer", "Kafka", "Subscribes to Kafka topics and processes messages")
+    Container(PostgreSQL, "PostgreSQL", "Database", "Stores persisted messages")
+  }
+
+  System_Ext(Kafka, "Apache Kafka", "Data streaming platform")
+
+  Rel(PM, WebAPI, "Sends search requests", "REST/GraphQL")
+  Rel(Prm, WebAPI, "Sends search requests", "REST/GraphQL")
+  Rel(L, WebAPI, "Sends search requests", "REST/GraphQL")
+
+  Rel(WebAPI, OrleansSilo, "Queries data", "gRPC/Orleans API")
+  Rel(OrleansSilo, PostgreSQL, "Persists/Retrieves data", "SQL")
+  Rel(KafkaConsumer, OrleansSilo, "Sends processed messages", "Internal API")
+  Rel(Kafka, KafkaConsumer, "Publishes data to", "Kafka topics (subscription)")
+```
+
+```mermaid
 C4Context
   title Context Diagram for Terrace System
 
