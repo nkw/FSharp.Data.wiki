@@ -26,22 +26,33 @@ C4Container
   Person_Ext(L, "L Service", "External service sending search requests")
 
   System_Boundary(Terrace, "Terrace") {
-    Container(WebAPI, "Web API", "REST/GraphQL", "Exposes endpoints for search requests")
-    Container(OrleansSilo, "Orleans Silo", "Microsoft Orleans", "Distributed dataset for Kafka topics")
-    Container(KafkaConsumer, "Kafka Consumer", "Kafka", "Subscribes to Kafka topics and processes messages")
-    Container(PostgreSQL, "PostgreSQL", "Database", "Stores persisted messages")
+    Container(Silo1, "Orleans Silo 1", "Microsoft Orleans", "Deployable unit (pod) hosting grains, KafkaConsumer, and WebAPI")
+    Container(Silo2, "Orleans Silo 2", "Microsoft Orleans", "Deployable unit (pod) hosting grains, KafkaConsumer, and WebAPI")
+    Container(Silo3, "Orleans Silo 3", "Microsoft Orleans", "Deployable unit (pod) hosting grains, KafkaConsumer, and WebAPI")
+    ContainerDb(PostgreSQL, "PostgreSQL", "Database", "Stores persisted messages")
   }
 
   System_Ext(Kafka, "Apache Kafka", "Data streaming platform")
 
-  Rel(PM, WebAPI, "Sends search requests", "REST/GraphQL")
-  Rel(Prm, WebAPI, "Sends search requests", "REST/GraphQL")
-  Rel(L, WebAPI, "Sends search requests", "REST/GraphQL")
+  Rel(PM, Silo1, "Sends search requests", "REST/GraphQL")
+  Rel(PM, Silo2, "Sends search requests", "REST/GraphQL")
+  Rel(PM, Silo3, "Sends search requests", "REST/GraphQL")
 
-  Rel(WebAPI, OrleansSilo, "Queries data", "gRPC/Orleans API")
-  Rel(OrleansSilo, PostgreSQL, "Persists/Retrieves data", "SQL")
-  Rel(KafkaConsumer, OrleansSilo, "Sends processed messages", "Internal API")
-  Rel(Kafka, KafkaConsumer, "Publishes data to", "Kafka topics (subscription)")
+  Rel(Prm, Silo1, "Sends search requests", "REST/GraphQL")
+  Rel(Prm, Silo2, "Sends search requests", "REST/GraphQL")
+  Rel(Prm, Silo3, "Sends search requests", "REST/GraphQL")
+
+  Rel(L, Silo1, "Sends search requests", "REST/GraphQL")
+  Rel(L, Silo2, "Sends search requests", "REST/GraphQL")
+  Rel(L, Silo3, "Sends search requests", "REST/GraphQL")
+
+  Rel(Silo1, PostgreSQL, "Persists/Retrieves data", "SQL")
+  Rel(Silo2, PostgreSQL, "Persists/Retrieves data", "SQL")
+  Rel(Silo3, PostgreSQL, "Persists/Retrieves data", "SQL")
+
+  Rel(Kafka, Silo1, "Publishes data to", "Kafka topics (subscription)")
+  Rel(Kafka, Silo2, "Publishes data to", "Kafka topics (subscription)")
+  Rel(Kafka, Silo3, "Publishes data to", "Kafka topics (subscription)")
 ```
 
 ```mermaid
