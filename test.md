@@ -2,6 +2,23 @@ Welcome to the FSharp.Data wiki!
 
 ```mermaid
 C4Context
+  title Context Diagram for "Terrace"
+
+  System_Ext(Kafka, "Apache Kafka", "Data streaming platform")
+  System_Ext(PM, "PM Service", "External service sending search requests")
+  System_Ext(Prm, "Prm Service", "External service sending search requests")
+  System_Ext(L, "L Service", "External service sending search requests")
+
+  System(Terrace, "Terrace", "Subscribes to Kafka topics and serves data to external services")
+
+  Rel(Kafka, Terrace, "Publishes data to", "Kafka topics (subscription)")
+  Rel(PM, Terrace, "Sends search requests", "REST/GraphQL")
+  Rel(Prm, Terrace, "Sends search requests", "REST/GraphQL")
+  Rel(L, Terrace, "Sends search requests", "REST/GraphQL")
+```
+
+```mermaid
+C4Context
   title Context Diagram for Terrace System
 
   System_Boundary(terrace_boundary, "Terrace System") {
